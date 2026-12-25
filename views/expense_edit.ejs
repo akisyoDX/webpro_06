@@ -15,10 +15,10 @@
   <form action="/expense/update/<%= data.id %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
-      <tr><td>日付</td><td><input type="date" name="date" value="<%= data.date %>" required></td></tr>
+      <tr><td>日付</td><td><input type="text" name="date" value="<%= data.date %>" required></td></tr>
       <tr><td>品目</td><td><input type="text" name="item" value="<%= data.item %>" required></td></tr>
       <tr><td>カテゴリ</td><td><input type="text" name="category" value="<%= data.category %>" required></td></tr>
-      <tr><td>金額（円）</td><td><input type="number" name="price" value="<%= data.price %>" required></td></tr>
+      <tr><td>金額（円）</td><td><input type="text" name="price" value="<%= data.price %>" required></td></tr>
       <tr><td>支払方法</td><td><input type="text" name="payment" value="<%= data.payment %>" required></td></tr>
       <tr><td>メモ</td><td><input type="text" name="memo" value="<%= data.memo %>"></td></tr>
     </table>
