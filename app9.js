@@ -18,6 +18,16 @@ function getNextId(list) {
   return maxId + 1;
 }
 
+function parseNumberOrText(value) {
+  const raw = String(value ?? "").trim();
+  if (raw === "") return "";
+  const normalized = raw.replace(/[０-９．－]/g, (ch) =>
+    String.fromCharCode(ch.charCodeAt(0) - 0xfee0)
+  );
+  const num = Number(normalized);
+  return Number.isNaN(num) ? raw : num;
+}
+
 app.get("/", (req, res) => {
   res.redirect("/expense");
 });
@@ -47,7 +57,7 @@ app.post("/expense", (req, res) => {
     date: req.body.date,
     item: req.body.item,
     category: req.body.category,
-    price: Number(req.body.price),
+    price: parseNumberOrText(req.body.price),
     payment: req.body.payment,
     memo: req.body.memo
   };
@@ -73,7 +83,7 @@ app.post("/expense/update/:id", (req, res) => {
   detail.date = req.body.date;
   detail.item = req.body.item;
   detail.category = req.body.category;
-  detail.price = Number(req.body.price);
+  detail.price = parseNumberOrText(req.body.price);
   detail.payment = req.body.payment;
   detail.memo = req.body.memo;
   res.redirect("/expense");
@@ -121,9 +131,9 @@ app.post("/training", (req, res) => {
     id: getNextId(trainings),
     date: req.body.date,
     exercise: req.body.exercise,
-    weight: Number(req.body.weight),
-    reps: Number(req.body.reps),
-    sets: Number(req.body.sets),
+    weight: parseNumberOrText(req.body.weight),
+    reps: parseNumberOrText(req.body.reps),
+    sets: parseNumberOrText(req.body.sets),
     memo: req.body.memo
   };
   trainings.push(newdata);
@@ -147,9 +157,9 @@ app.post("/training/update/:id", (req, res) => {
   }
   detail.date = req.body.date;
   detail.exercise = req.body.exercise;
-  detail.weight = Number(req.body.weight);
-  detail.reps = Number(req.body.reps);
-  detail.sets = Number(req.body.sets);
+  detail.weight = parseNumberOrText(req.body.weight);
+  detail.reps = parseNumberOrText(req.body.reps);
+  detail.sets = parseNumberOrText(req.body.sets);
   detail.memo = req.body.memo;
   res.redirect("/training");
 });
@@ -196,10 +206,10 @@ app.post("/timetable", (req, res) => {
     id: getNextId(timetables),
     name: req.body.name,
     day: req.body.day,
-    period: Number(req.body.period),
+    period: parseNumberOrText(req.body.period),
     room: req.body.room,
     teacher: req.body.teacher,
-    credit: Number(req.body.credit)
+    credit: parseNumberOrText(req.body.credit)
   };
   timetables.push(newdata);
   res.redirect("/timetable");
@@ -222,10 +232,10 @@ app.post("/timetable/update/:id", (req, res) => {
   }
   detail.name = req.body.name;
   detail.day = req.body.day;
-  detail.period = Number(req.body.period);
+  detail.period = parseNumberOrText(req.body.period);
   detail.room = req.body.room;
   detail.teacher = req.body.teacher;
-  detail.credit = Number(req.body.credit);
+  detail.credit = parseNumberOrText(req.body.credit);
   res.redirect("/timetable");
 });
 
