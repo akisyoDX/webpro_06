@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>家計簿一覧</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/expense">家計簿</a>
+    <a href="/training">トレーニング記録</a>
+    <a href="/timetable">時間割管理</a>
+  </nav>
+  <h2>家計簿一覧</h2>
+  <table>
+    <tr>
+      <th>日付</th>
+      <th>品目</th>
+      <th>金額（円）</th>
+    </tr>
+    <% for (let row of data) { %>
+      <tr>
+        <td><%= row.date %></td>
+        <td><a href="/expense/<%= row.id %>"><%= row.item %></a></td>
+        <td><%= row.price %></td>
+      </tr>
+    <% } %>
+  </table>
+  <div class="actions">
+    <a href="/expense/create">新規追加</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.item %> の詳細</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/expense">家計簿</a>
+    <a href="/training">トレーニング記録</a>
+    <a href="/timetable">時間割管理</a>
+  </nav>
+  <h2><%= data.item %> の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>日付</td><td><%= data.date %></td></tr>
+    <tr><td>品目</td><td><%= data.item %></td></tr>
+    <tr><td>カテゴリ</td><td><%= data.category %></td></tr>
+    <tr><td>金額（円）</td><td><%= data.price %></td></tr>
+    <tr><td>支払方法</td><td><%= data.payment %></td></tr>
+    <tr><td>メモ</td><td><%= data.memo %></td></tr>
+  </table>
+  <div class="actions">
+    <a href="/expense/edit/<%= data.id %>">編集</a>
+    <a class="danger" href="/expense/delete/<%= data.id %>">削除</a>
+    <a class="secondary" href="/expense">一覧に戻る</a>
+  </div>
+</body>
+</html>

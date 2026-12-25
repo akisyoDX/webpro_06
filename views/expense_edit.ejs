@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.item %> の編集</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/expense">家計簿</a>
+    <a href="/training">トレーニング記録</a>
+    <a href="/timetable">時間割管理</a>
+  </nav>
+  <h2><%= data.item %> の編集</h2>
+  <form action="/expense/update/<%= data.id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>日付</td><td><input type="date" name="date" value="<%= data.date %>" required></td></tr>
+      <tr><td>品目</td><td><input type="text" name="item" value="<%= data.item %>" required></td></tr>
+      <tr><td>カテゴリ</td><td><input type="text" name="category" value="<%= data.category %>" required></td></tr>
+      <tr><td>金額（円）</td><td><input type="number" name="price" value="<%= data.price %>" required></td></tr>
+      <tr><td>支払方法</td><td><input type="text" name="payment" value="<%= data.payment %>" required></td></tr>
+      <tr><td>メモ</td><td><input type="text" name="memo" value="<%= data.memo %>"></td></tr>
+    </table>
+    <div class="actions">
+      <input type="submit" value="更新">
+      <a class="secondary" href="/expense">一覧に戻る</a>
+    </div>
+  </form>
+</body>
+</html>
