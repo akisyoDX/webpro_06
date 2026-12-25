@@ -26,5 +26,5 @@
 ## 5. 仕様書仕上げ・提出
 - [x] `spec.md` の管理者向け（3システム共通）を記入
 - [x] `spec.md` の利用者向け（代表：家計簿システム）の文章を記入
-- [ ] 実ブラウザで `node app9.js` の動作確認を行い，起動画面スクリーンショットを `spec.md` へ貼付
+- [x] 実ブラウザで `node app9.js` の動作確認を行い，起動画面スクリーンショットを `spec.md` へ貼付
 - [ ] GitHubへ `git push origin main`，manabaへURL提出
