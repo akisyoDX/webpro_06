@@ -79,7 +79,7 @@ Webブラウザでローカルホストのポート8080へアクセスする．
 | 項目名 | 型 | 内容・制約 |
 | :--- | :--- | :--- |
 | `id` | 数値 | レコードを一意に識別する番号．新規追加時は既存データの最大 `id` に1を加えた値（配列が空の場合は `1`）を採番し，削除時に既存レコードの `id` は振り直さない |
-| `date` | 文字列 | 日付（`YYYY-MM-DD` 形式）．スペース・`/` 区切りや全角数字で入力されてもサーバ側で `YYYY-MM-DD` 形式へ自動整形して保存する |
+| `date` | 文字列 | 日付（`YYYY-MM-DD` 形式）．スペース・`/`・`-`・`.`・年月日区切りや全角数字で入力されてもサーバ側で `YYYY-MM-DD` 形式へ自動整形して保存する |
 | `item` | 文字列 | 品目名 |
 | `category` | 文字列 | カテゴリ（食費，交通費など） |
 | `price` | 数値（非数値は文字列） | 金額（円）．半角・全角数字は数値型へ変換し，数値以外の文字列は `NaN` を防ぐため文字列のまま保持する |
@@ -127,15 +127,15 @@ flowchart TD
 | GET | `/expense` | なし | 配列内の全レコードを取得し，各レコードの**日付・品目・金額**を `views/expense.ejs` で描画する．品目から詳細画面（`/expense/:id`）へのリンク，および新規登録（`/expense/create`）へのリンクを配置する |
 | GET | `/expense/create` | なし | 静的HTMLの新規登録画面（`/public/expense_new.html`）へリダイレクトする（`GET /expense/:id` より前に定義する） |
 | GET | `/public/expense_new.html` | なし | `id` を除く6項目（`date`, `item`, `category`, `price`, `payment`, `memo`）を入力し，`POST /expense` へ送信するHTMLフォームを表示する |
-| POST | `/expense` | フォーム本文（6項目） | 既存最大 `id + 1`（空配列なら `1`）を採番し，`price` を数値型に変換したオブジェクトを配列末尾へ追加する．完了後，`/expense` へリダイレクトする |
+| POST | `/expense` | フォーム本文（6項目） | 既存最大 `id + 1`（空配列なら `1`）を採番し，`date` を `YYYY-MM-DD` へ自動整形，`price` を数値変換（非数値は文字列保持）したオブジェクトを配列末尾へ追加する．完了後，`/expense` へリダイレクトする |
 | GET | `/expense/:id` | パス `:id` | `:id` を数値変換して配列から一致するレコードを検索する．存在すれば**全7項目**，編集リンク（`/expense/edit/:id`），削除リンク（`/expense/delete/:id`），一覧へ戻るリンク（`/expense`）を `views/expense_detail.ejs` で描画する．存在しなければ `/expense` へリダイレクトする |
 | GET | `/expense/edit/:id` | パス `:id` | `:id` を数値変換して配列から一致するレコードを検索し，現在の値が初期入力された編集フォームを `views/expense_edit.ejs` で描画する．存在しなければ `/expense` へリダイレクトする |
-| POST | `/expense/update/:id` | パス `:id`，フォーム本文（6項目） | `:id` を数値変換して配列から一致するレコードを検索し，`id` 以外の6項目（`price` は数値変換）を上書きする．完了後（および対象不在時），`/expense` へリダイレクトする |
+| POST | `/expense/update/:id` | パス `:id`，フォーム本文（6項目） | `:id` を数値変換して配列から一致するレコードを検索し，`id` 以外の6項目（`date` は自動整形，`price` は数値変換・非数値は文字列保持）を上書きする．完了後（および対象不在時），`/expense` へリダイレクトする |
 | GET | `/expense/delete/:id` | パス `:id` | `:id` を数値変換して配列から一致するレコードを検索し，該当要素を配列から削除する．完了後（および対象不在時），`/expense` へリダイレクトする |
 
 #### 統一からの例外・授業未説明技術
-- **統一からの例外**：なし（`keiyo2` および他2システム `/training`，`/timetable` と同一のURL設計・ページ遷移で統一する．例外が発生した場合のみ実装後に理由を追記する）
-- **授業未説明技術**：なし（授業で扱ったExpress・EJS・HTMLフォームのみを使用する．追加技術を採用した場合のみ概要と採用理由を追記する）
+- **統一からの例外**：なし（`keiyo2` および他2システム `/training`，`/timetable` と同一のURL設計・ページ遷移で統一している．なお，ルートパス `GET /` は代表システム `/expense` へリダイレクトする補助ルートとして定義している）
+- **授業未説明技術**：なし（授業で扱ったExpress・EJS・HTMLフォーム・CSSのみを使用している）
 
 ### トレーニング記録システム
 
@@ -158,7 +158,7 @@ flowchart TD
 | 項目名 | 型 | 内容・制約 |
 | :--- | :--- | :--- |
 | `id` | 数値 | レコードを一意に識別する番号．新規追加時は既存データの最大 `id` に1を加えた値（配列が空の場合は `1`）を採番し，削除時に既存レコードの `id` は振り直さない |
-| `date` | 文字列 | 日付（`YYYY-MM-DD` 形式）．スペース・`/` 区切りや全角数字で入力されてもサーバ側で `YYYY-MM-DD` 形式へ自動整形して保存する |
+| `date` | 文字列 | 日付（`YYYY-MM-DD` 形式）．スペース・`/`・`-`・`.`・年月日区切りや全角数字で入力されてもサーバ側で `YYYY-MM-DD` 形式へ自動整形して保存する |
 | `exercise` | 文字列 | 種目名（ベンチプレス，スクワットなど） |
 | `weight` | 数値または文字列 | 重量（kg）．半角・全角数字（小数含む）は数値型へ変換し，「自重」など文字入力も可とする（`NaN` を防ぐため文字列のまま保持） |
 | `reps` | 数値（非数値は文字列） | 1セットあたりの回数．半角・全角数字は数値型へ変換し，非数値は文字列のまま保持する |
@@ -205,10 +205,10 @@ flowchart TD
 | GET | `/training` | なし | 配列内の全レコードを取得し，各レコードの**日付・種目・重量**を `views/training.ejs` で描画する．種目から詳細画面（`/training/:id`）へのリンク，および新規登録（`/training/create`）へのリンクを配置する |
 | GET | `/training/create` | なし | 静的HTMLの新規登録画面（`/public/training_new.html`）へリダイレクトする（`GET /training/:id` より前に定義） |
 | GET | `/public/training_new.html` | なし | `id` を除く6項目（`date`, `exercise`, `weight`, `reps`, `sets`, `memo`）を入力し，`POST /training` へ送信するHTMLフォームを表示する |
-| POST | `/training` | フォーム本文（6項目） | 既存最大 `id + 1`（空配列なら `1`）を採番し，`weight`・`reps`・`sets` を数値型に変換したオブジェクトを配列末尾へ追加する．完了後，`/training` へリダイレクトする |
+| POST | `/training` | フォーム本文（6項目） | 既存最大 `id + 1`（空配列なら `1`）を採番し，`date` を `YYYY-MM-DD` へ自動整形，`weight`・`reps`・`sets` を数値変換（非数値は文字列保持）したオブジェクトを配列末尾へ追加する．完了後，`/training` へリダイレクトする |
 | GET | `/training/:id` | パス `:id` | `:id` を数値変換して配列から一致するレコードを検索する．存在すれば**全7項目**，編集リンク（`/training/edit/:id`），削除リンク（`/training/delete/:id`），一覧へ戻るリンク（`/training`）を `views/training_detail.ejs` で描画する．存在しなければ `/training` へリダイレクトする |
 | GET | `/training/edit/:id` | パス `:id` | `:id` を数値変換して配列から一致するレコードを検索し，現在の値が初期入力された編集フォームを `views/training_edit.ejs` で描画する．存在しなければ `/training` へリダイレクトする |
-| POST | `/training/update/:id` | パス `:id`，フォーム本文（6項目） | `:id` を数値変換して配列から一致するレコードを検索し，`id` 以外の6項目（`weight`・`reps`・`sets` は数値変換）を上書きする．完了後（および対象不在時），`/training` へリダイレクトする |
+| POST | `/training/update/:id` | パス `:id`，フォーム本文（6項目） | `:id` を数値変換して配列から一致するレコードを検索し，`id` 以外の6項目（`date` は自動整形，`weight`・`reps`・`sets` は数値変換・非数値は文字列保持）を上書きする．完了後（および対象不在時），`/training` へリダイレクトする |
 | GET | `/training/delete/:id` | パス `:id` | `:id` を数値変換して配列から一致するレコードを検索し，該当要素を配列から削除する．完了後（および対象不在時），`/training` へリダイレクトする |
 
 #### 統一からの例外・授業未説明技術
@@ -283,10 +283,10 @@ flowchart TD
 | GET | `/timetable` | なし | 配列内の全レコードを取得し，各レコードの**授業名・曜日・時限**を `views/timetable.ejs` で描画する．授業名から詳細画面（`/timetable/:id`）へのリンク，および新規登録（`/timetable/create`）へのリンクを配置する |
 | GET | `/timetable/create` | なし | 静的HTMLの新規登録画面（`/public/timetable_new.html`）へリダイレクトする（`GET /timetable/:id` より前に定義） |
 | GET | `/public/timetable_new.html` | なし | `id` を除く6項目（`name`, `day`, `period`, `room`, `teacher`, `credit`）を入力し，`POST /timetable` へ送信するHTMLフォームを表示する |
-| POST | `/timetable` | フォーム本文（6項目） | 既存最大 `id + 1`（空配列なら `1`）を採番し，`period`・`credit` を数値型に変換したオブジェクトを配列末尾へ追加する．完了後，`/timetable` へリダイレクトする |
+| POST | `/timetable` | フォーム本文（6項目） | 既存最大 `id + 1`（空配列なら `1`）を採番し，`period`・`credit` を数値変換（非数値は文字列保持）したオブジェクトを配列末尾へ追加する．完了後，`/timetable` へリダイレクトする |
 | GET | `/timetable/:id` | パス `:id` | `:id` を数値変換して配列から一致するレコードを検索する．存在すれば**全7項目**，編集リンク（`/timetable/edit/:id`），削除リンク（`/timetable/delete/:id`），一覧へ戻るリンク（`/timetable`）を `views/timetable_detail.ejs` で描画する．存在しなければ `/timetable` へリダイレクトする |
 | GET | `/timetable/edit/:id` | パス `:id` | `:id` を数値変換して配列から一致するレコードを検索し，現在の値が初期入力された編集フォームを `views/timetable_edit.ejs` で描画する．存在しなければ `/timetable` へリダイレクトする |
-| POST | `/timetable/update/:id` | パス `:id`，フォーム本文（6項目） | `:id` を数値変換して配列から一致するレコードを検索し，`id` 以外の6項目（`period`・`credit` は数値変換）を上書きする．完了後（および対象不在時），`/timetable` へリダイレクトする |
+| POST | `/timetable/update/:id` | パス `:id`，フォーム本文（6項目） | `:id` を数値変換して配列から一致するレコードを検索し，`id` 以外の6項目（`period`・`credit` は数値変換・非数値は文字列保持）を上書きする．完了後（および対象不在時），`/timetable` へリダイレクトする |
 | GET | `/timetable/delete/:id` | パス `:id` | `:id` を数値変換して配列から一致するレコードを検索し，該当要素を配列から削除する．完了後（および対象不在時），`/timetable` へリダイレクトする |
 
 #### 統一からの例外・授業未説明技術
