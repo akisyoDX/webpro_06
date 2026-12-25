@@ -28,6 +28,17 @@ function parseNumberOrText(value) {
   return Number.isNaN(num) ? raw : num;
 }
 
+function normalizeDate(value) {
+  const raw = String(value ?? "").trim();
+  if (raw === "") return "";
+  const half = raw.replace(/[０-９]/g, (ch) =>
+    String.fromCharCode(ch.charCodeAt(0) - 0xfee0)
+  );
+  const m = half.match(/^(\d{4})[\s/\-.年]+(\d{1,2})[\s/\-.月]+(\d{1,2})日?$/);
+  if (!m) return raw;
+  return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+}
+
 app.get("/", (req, res) => {
   res.redirect("/expense");
 });
@@ -54,7 +65,7 @@ app.get("/expense/create", (req, res) => {
 app.post("/expense", (req, res) => {
   const newdata = {
     id: getNextId(expenses),
-    date: req.body.date,
+    date: normalizeDate(req.body.date),
     item: req.body.item,
     category: req.body.category,
     price: parseNumberOrText(req.body.price),
@@ -80,7 +91,7 @@ app.post("/expense/update/:id", (req, res) => {
   if (!detail) {
     return res.redirect("/expense");
   }
-  detail.date = req.body.date;
+  detail.date = normalizeDate(req.body.date);
   detail.item = req.body.item;
   detail.category = req.body.category;
   detail.price = parseNumberOrText(req.body.price);
@@ -129,7 +140,7 @@ app.get("/training/create", (req, res) => {
 app.post("/training", (req, res) => {
   const newdata = {
     id: getNextId(trainings),
-    date: req.body.date,
+    date: normalizeDate(req.body.date),
     exercise: req.body.exercise,
     weight: parseNumberOrText(req.body.weight),
     reps: parseNumberOrText(req.body.reps),
@@ -155,7 +166,7 @@ app.post("/training/update/:id", (req, res) => {
   if (!detail) {
     return res.redirect("/training");
   }
-  detail.date = req.body.date;
+  detail.date = normalizeDate(req.body.date);
   detail.exercise = req.body.exercise;
   detail.weight = parseNumberOrText(req.body.weight);
   detail.reps = parseNumberOrText(req.body.reps);
