@@ -18,6 +18,10 @@ function getNextId(list) {
   return maxId + 1;
 }
 
+app.get("/", (req, res) => {
+  res.redirect("/expense");
+});
+
 // ==================================================
 // システムA：家計簿システム（/expense）
 // ==================================================
@@ -91,6 +95,156 @@ app.get("/expense/:id", (req, res) => {
     return res.redirect("/expense");
   }
   res.render("expense_detail", { data: detail });
+});
+
+// ==================================================
+// システムB：トレーニング記録システム（/training）
+// ==================================================
+let trainings = [
+  { id: 1, date: "2026-12-01", exercise: "ベンチプレス", weight: 60, reps: 10, sets: 3, memo: "フォーム意識" },
+  { id: 2, date: "2026-12-03", exercise: "スクワット", weight: 80, reps: 8, sets: 3, memo: "深さ十分" },
+  { id: 3, date: "2026-12-06", exercise: "デッドリフト", weight: 90, reps: 6, sets: 3, memo: "腰の張り注意" },
+  { id: 4, date: "2026-12-10", exercise: "ラットプルダウン", weight: 50, reps: 12, sets: 3, memo: "背中意識" },
+  { id: 5, date: "2026-12-14", exercise: "ダンベルカール", weight: 12, reps: 12, sets: 3, memo: "左右均等に実施" }
+];
+
+app.get("/training", (req, res) => {
+  res.render("training", { data: trainings });
+});
+
+app.get("/training/create", (req, res) => {
+  res.redirect("/public/training_new.html");
+});
+
+app.post("/training", (req, res) => {
+  const newdata = {
+    id: getNextId(trainings),
+    date: req.body.date,
+    exercise: req.body.exercise,
+    weight: Number(req.body.weight),
+    reps: Number(req.body.reps),
+    sets: Number(req.body.sets),
+    memo: req.body.memo
+  };
+  trainings.push(newdata);
+  res.redirect("/training");
+});
+
+app.get("/training/edit/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = trainings.find((row) => row.id === id);
+  if (!detail) {
+    return res.redirect("/training");
+  }
+  res.render("training_edit", { data: detail });
+});
+
+app.post("/training/update/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = trainings.find((row) => row.id === id);
+  if (!detail) {
+    return res.redirect("/training");
+  }
+  detail.date = req.body.date;
+  detail.exercise = req.body.exercise;
+  detail.weight = Number(req.body.weight);
+  detail.reps = Number(req.body.reps);
+  detail.sets = Number(req.body.sets);
+  detail.memo = req.body.memo;
+  res.redirect("/training");
+});
+
+app.get("/training/delete/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const index = trainings.findIndex((row) => row.id === id);
+  if (index !== -1) {
+    trainings.splice(index, 1);
+  }
+  res.redirect("/training");
+});
+
+app.get("/training/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = trainings.find((row) => row.id === id);
+  if (!detail) {
+    return res.redirect("/training");
+  }
+  res.render("training_detail", { data: detail });
+});
+
+// ==================================================
+// システムC：時間割管理システム（/timetable）
+// ==================================================
+let timetables = [
+  { id: 1, name: "Webプログラミング", day: "月", period: 2, room: "6301", teacher: "須田 宇宙", credit: 2 },
+  { id: 2, name: "データ構造とアルゴリズム", day: "火", period: 1, room: "7204", teacher: "佐藤 健", credit: 2 },
+  { id: 3, name: "コンピュータネットワーク", day: "水", period: 3, room: "6102", teacher: "鈴木 太郎", credit: 2 },
+  { id: 4, name: "データベース基礎", day: "木", period: 2, room: "7305", teacher: "高橋 花子", credit: 2 },
+  { id: 5, name: "ソフトウェア工学", day: "金", period: 4, room: "6203", teacher: "田中 一郎", credit: 2 }
+];
+
+app.get("/timetable", (req, res) => {
+  res.render("timetable", { data: timetables });
+});
+
+app.get("/timetable/create", (req, res) => {
+  res.redirect("/public/timetable_new.html");
+});
+
+app.post("/timetable", (req, res) => {
+  const newdata = {
+    id: getNextId(timetables),
+    name: req.body.name,
+    day: req.body.day,
+    period: Number(req.body.period),
+    room: req.body.room,
+    teacher: req.body.teacher,
+    credit: Number(req.body.credit)
+  };
+  timetables.push(newdata);
+  res.redirect("/timetable");
+});
+
+app.get("/timetable/edit/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = timetables.find((row) => row.id === id);
+  if (!detail) {
+    return res.redirect("/timetable");
+  }
+  res.render("timetable_edit", { data: detail });
+});
+
+app.post("/timetable/update/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = timetables.find((row) => row.id === id);
+  if (!detail) {
+    return res.redirect("/timetable");
+  }
+  detail.name = req.body.name;
+  detail.day = req.body.day;
+  detail.period = Number(req.body.period);
+  detail.room = req.body.room;
+  detail.teacher = req.body.teacher;
+  detail.credit = Number(req.body.credit);
+  res.redirect("/timetable");
+});
+
+app.get("/timetable/delete/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const index = timetables.findIndex((row) => row.id === id);
+  if (index !== -1) {
+    timetables.splice(index, 1);
+  }
+  res.redirect("/timetable");
+});
+
+app.get("/timetable/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = timetables.find((row) => row.id === id);
+  if (!detail) {
+    return res.redirect("/timetable");
+  }
+  res.render("timetable_detail", { data: detail });
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

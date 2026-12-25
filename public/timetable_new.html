@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>時間割 新規登録</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/expense">家計簿</a>
+    <a href="/training">トレーニング記録</a>
+    <a href="/timetable">時間割管理</a>
+  </nav>
+  <h2>時間割 新規登録</h2>
+  <form action="/timetable" method="POST">
+    <table>
+      <tr><th>項目</th><th>入力</th></tr>
+      <tr><td>授業名</td><td><input type="text" name="name" required></td></tr>
+      <tr><td>曜日</td><td><input type="text" name="day" required></td></tr>
+      <tr><td>時限</td><td><input type="number" name="period" required></td></tr>
+      <tr><td>教室</td><td><input type="text" name="room" required></td></tr>
+      <tr><td>担当教員</td><td><input type="text" name="teacher" required></td></tr>
+      <tr><td>単位数</td><td><input type="number" name="credit" required></td></tr>
+    </table>
+    <div class="actions">
+      <input type="submit" value="登録">
+      <a class="secondary" href="/timetable">一覧に戻る</a>
+    </div>
+  </form>
+</body>
+</html>

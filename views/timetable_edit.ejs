@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %> の編集</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/expense">家計簿</a>
+    <a href="/training">トレーニング記録</a>
+    <a href="/timetable">時間割管理</a>
+  </nav>
+  <h2><%= data.name %> の編集</h2>
+  <form action="/timetable/update/<%= data.id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>授業名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>曜日</td><td><input type="text" name="day" value="<%= data.day %>" required></td></tr>
+      <tr><td>時限</td><td><input type="number" name="period" value="<%= data.period %>" required></td></tr>
+      <tr><td>教室</td><td><input type="text" name="room" value="<%= data.room %>" required></td></tr>
+      <tr><td>担当教員</td><td><input type="text" name="teacher" value="<%= data.teacher %>" required></td></tr>
+      <tr><td>単位数</td><td><input type="number" name="credit" value="<%= data.credit %>" required></td></tr>
+    </table>
+    <div class="actions">
+      <input type="submit" value="更新">
+      <a class="secondary" href="/timetable">一覧に戻る</a>
+    </div>
+  </form>
+</body>
+</html>

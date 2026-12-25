@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>時間割一覧</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/expense">家計簿</a>
+    <a href="/training">トレーニング記録</a>
+    <a href="/timetable">時間割管理</a>
+  </nav>
+  <h2>時間割一覧</h2>
+  <table>
+    <tr>
+      <th>授業名</th>
+      <th>曜日</th>
+      <th>時限</th>
+    </tr>
+    <% for (let row of data) { %>
+      <tr>
+        <td><a href="/timetable/<%= row.id %>"><%= row.name %></a></td>
+        <td><%= row.day %></td>
+        <td><%= row.period %></td>
+      </tr>
+    <% } %>
+  </table>
+  <div class="actions">
+    <a href="/timetable/create">新規追加</a>
+  </div>
+</body>
+</html>
